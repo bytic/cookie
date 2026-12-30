@@ -89,7 +89,8 @@ class CookieJar
 
     public function initDefaults()
     {
-        $this->domain = $_SERVER['SERVER_NAME'];
+        // Not set on the command line; without it cookies stay bound to the current host
+        $this->domain = $_SERVER['SERVER_NAME'] ?? null;
     }
 
     /**
